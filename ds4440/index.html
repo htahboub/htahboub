@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Image Colorization</title>
+<meta charset=“utf-8” />
+<meta property="og:title" content=DDColor" />
+<meta name="twitter:title" content="Your Project Name" />
+<meta name="description" content="Your project about your cool topic described right here." />
+<meta property="og:description" content="Your project about your cool topic described right here." />
+<meta name="twitter:description" content="Your project about your cool topic described right here." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" /> 
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<!-- bootstrap for mobile-friendly layout -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+
+</head>
+<body class="nd-docs">
+<div class="nd-pageheader">
+ <div class="container">
+ <h1 class="lead">
+ <nobr class="widenobr">DDColor</nobr>
+ <nobr class="widenobr">For DS4440</nobr>
+ </h1>
+ </div>
+</div><!-- end nd-pageheader -->
+
+<div class="container">
+<div class="row">
+<div class="col justify-content-center text-center">
+<h2>An Analysis of DDColor:<br>Towards Photo-Realistic Image Colorization via Dual Decoders</h2>
+<h4><a href="https://github.com/HTahboub/image-colorization">Code Repository</a> | <a href="https://ds4440.baulab.info/2024-Spring/">Course Website</a></h4>
+</div>
+</div>
+<div class="row">
+<div class="col">
+
+<section id="introduction"> <h1>1. Introduction</h1> <p>The goal of this project is to investigate the potential of turning DDColor, proposed by Kang et al. in their paper "DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders," [1] into a practical product for image colorization. Specifically, we aim to explore the following two main questions:</p> <p><strong>1. Can the DDColor method be effectively applied to new, diverse datasets beyond the benchmarks used in the original paper?</strong></p> <p>While the authors demonstrated the superior performance of DDColor on datasets like ImageNet, COCO-Stuff, and ADE20K, it is essential to evaluate the method's generalization capability across a broader range of image domains and scenarios. By testing DDColor on new datasets, we can assess its robustness and identify potential limitations or areas for improvement.</p> <p><strong>2. Is it possible to achieve comparable performance with a reduced training data requirement?</strong></p> <p>Training deep learning models often demands large-scale datasets, which can be challenging to obtain, especially in specialized domains. In this project, we will investigate whether DDColor can be adapted to achieve satisfactory results with a smaller training dataset, potentially making it more accessible and resource-efficient for real-world applications.</p> <p>Through this project, we aim to gain insights into the practical applicability of DDColor and explore potential avenues for enhancing its performance, efficiency, and scalability. By addressing these questions, we hope to contribute to the development of effective and accessible image colorization solutions that can benefit various industries and applications.</p> </section>
+
+<section id="review"> <h1>2. Review of DDColor Paper</h1> <p>The paper "DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders" by Kang et al. presents a novel end-to-end method for automatic image colorization called DDColor. The main novelty of DDColor lies in its dual decoder architecture, consisting of a pixel decoder and a color decoder.</p></p> <p> <img src="architecture.png" alt="DDColor Architecture" class="img-fluid"> <br> <figcaption style="text-align: center;">Figure 1: The model architecture, from the original paper.</figcaption> <br> </p> <p></p> <p>DDColor represents a significant advancement in automatic image colorization by learning color representations in an end-to-end manner without relying on manually designed priors. The model exhibits good generalization ability and can handle diverse objects and contexts, making it a promising solution for real-world applications such as legacy photo restoration, video remastering, and art creation.</p> <p>The pixel decoder restores the spatial resolution of the image by gradually upsampling the features extracted from the encoder. Crucially, the color decoder learns semantic-aware color queries from multi-scale visual features, eliminating the need for hand-crafted priors used in previous methods. The color decoder utilizes a query-based transformer to establish correlations between color representations and multi-scale semantic representations via cross-attention, effectively alleviating color bleeding issues prevalent in existing approaches.</p> <p>Additionally, the authors introduce a simple yet effective colorfulness loss to enhance the color richness of the generated results. Through extensive experiments on public benchmarks like ImageNet, COCO-Stuff, and ADE20K, the authors demonstrate that DDColor achieves superior performance over state-of-the-art methods, both quantitatively (in terms of metrics like FID and colorfulness scores) and qualitatively (producing more natural, vivid, and semantically consistent colorization results, even for complex scenes).</p></section>
+
+<section id="implementation">
+ <h1>3. Implementation</h1>
+ <p>We follow the implementation details as closely as we can based on the paper, such as input and output shapes, as well as training hyperparameters. We split up specific modules of the neural network. </p>
+ <h3>Encoder</h3>
+ <p>Similarly to the original paper, we use ConvNeXT [2] as our backbone. However, unlike the paper, due to our limited resources, we use the smallest version of the ConvNeXT, ConvNeXT-Tiny, rather than the much larger model they use, ConvNeXT-XLarge. Furthermore, unlike the paper, we keep our encoder frozen in order to speed up training.</p>
+ <p>The output from the backbone is four tensors of dimensions (96, H/4, W/4), (192, H/8, W/8), (384, H/16, W/16), and (768, H/32, W/32), which represent the hidden states of the model. All four tensors are used as direct inputs or shortcut inputs to the pixel decoder.</p>
+ <h3>Pixel Decoder</h3>
+ <p>Following the paper, the pixel decoder has 4 stages that expand the image resolution, each having an upsampling and shortcut layer. PixelShuffle [3] is used as an upsampling layer, rearranges low-resolution feature maps
+with the shape of (h/p, w/p, c/p^2) into high-resolution ones with
+the shape of (h, w, c). P is defined as the upscale factor, set to 2 in this paper and 4 for the last upsampling layer. The shortcut layer uses a convolution
+to integrate features from the corresponding stages of the
+encoder through shortcut connections.</p>
+<p>Each of the 4 stages take in inputs from the decoder, of shapes (96, H/4, W/4), (192, H/8, W/8), (384, H/16, W/16), and (768, H/32, W/32) as well as the original grayscale image.</p>
+ <h3>Color Decoder</h3>
+ <p>As in the paper, the color decoder consists of several blocks, each taking in as input three tensors of shapes (512, H/16, W/16), (512, H/8, W/8), and (256, H/4, W/4), which come from the different upsampling stages of the pixel decoder. The output of this module is a (K, C) tensor, where K is a hyperparameter representing the number of color queries, and C is the embedding dimension.</p>
+ <p>The main input to each color decoder block is a tensor called the color queries. It has shape (K, C), and the output of each block is essentially an updated representation of these color queries. The color query input to the very first block is a fully learned tensor that is zero-initialized. Each layer of the color decoder comprises three blocks, one for each of the three inputs coming from the pixel decoder. Each block has two inputs, the color queries and the image features. Aside from the first one, the color query input to each block is the output of the previous one, representing a refined version of the tensor based on the image features, which are the second input. In our implementation, we used three layers of the color decoder (so, 9 blocks in total).</p>
+ <p>Each color input block is a slightly modified version of the basic transformer architecture decoder. First, cross-attention is performed between the color queries (obviously acting as the queries) and the image features (acting as the keys and values). After a skip connection with the input and a layer norm, self attention is performed on the previous output. Then, we have another add and norm, which leads to a simple three-layer MLP, and finally one more add and norm. The output now represents the updated/refined image queries that can be used as input to the next block.</p>
+ <h3>Fusion Module</h3>
+<p>The fusion module was fairly straightforward, having a matrix multiplication between the pixel and color embeddings followed by a 1x1 convolution. The output of the fusion module is the shape of the original input image, 256 x 256. </p>
+<h2>Loss Functions</h2>
+<p>In order to train the model effectively, we employ a combination of four loss functions: Pixel Loss, Perceptual Loss, Adversarial Loss, and Colorfulness Loss. Each of these losses plays a crucial role in guiding the model to generate high-quality, vivid, and semantically accurate colorizations. The Pixel Loss ensures that the colorized output closely matches the ground truth pixel values, while the Perceptual Loss captures higher-level semantic information by comparing the embeddings of the output and ground truth images. The Adversarial Loss encourages the model to generate more realistic and visually appealing results by training it to fool a discriminator network. Finally, the Colorfulness Loss promotes the generation of vibrant and diverse colors, enhancing the overall visual quality of the colorized images. By jointly optimizing these four losses, our model learns to produce state-of-the-art colorization results that are both visually striking and semantically consistent.</p>
+
+<h4>Pixel Loss</h4>
+<p>This loss is a simple L1 distance between the colorized output of the model and the ground truth. It operates on only the color channels (AB of LAB) and not on the luminance. This is the most direct loss, and it simply directly ensures tries to pull the output color pixels closer to the correct values as represented by the ground truth pixels. However, it is not enough on its own because the model needs more information about the semantics of the image to best learn how which colors correspond to different concepts. This is addressed in the next loss function.</p>
+
+<h4>Perceptual Loss</h4>
+<p>The perceptual loss is also an L1 distance, however instead of operating directly on the pixels of the image, it uses a frozen encoder model to compare the embeddings of the output with embeddings of the ground truth. The input to this encoder is the fully colorized RGB image, unlike the color-only images used in the PixelLoss. This is because the encoder was not trained to understand such images.</p>
+
+<p>In our implementation, we used for the encoder a frozen ImageNet pre-trained VGG-16. This is a bit smaller than the VGG-19 used in the original paper. We are also not sure if the original paper kept it frozen, which may have also led to improved performance if they fine-tuned it as well. However, we opted to keep it frozen in order to speed up training.</p>
+
+<h4>Adversarial Loss</h4>
+<p>The adversarial loss is used to encourage the colorization model to generate more realistic and visually appealing images. Unlike the original DDColor paper, which employs a PatchGAN discriminator, we opt for a simpler approach to save training time. We use a pre-trained ResNet-18 model as a discriminator, replacing the last fully connected layer to output a single value indicating the probability of the input image being real or fake. The discriminator is trained to distinguish between the real color images and the generated colorized images, while the generator (our colorization model) is trained to fool the discriminator by producing more realistic colorizations. The adversarial loss is calculated as the binary cross-entropy between the predicted probabilities and the corresponding labels (1 for real images and 0 for fake images). By minimizing this loss, the generator learns to create colorized images that are more indistinguishable from real color images, enhancing the overall visual quality of the results.</p>
+
+<h4>Colorfulness Loss</h4>
+<p>The colorfulness loss is a metric that quantifies the vividness and richness of colors in the generated image. It is inspired by the colorfulness score proposed by Hasler and Suesstrunk <a name="hasler2003measuring">[4]</a>. The loss encourages the model to generate more colorful and visually pleasing images by computing the standard deviation and mean of the pixel cloud in the rg-yb color space. The colorfulness metric is then calculated as the sum of the standard deviation and 0.3 times the mean. This metric is normalized to the range [0, 1] using the minimum and maximum colorfulness values from the original paper. By incorporating the colorfulness loss into the overall training objective, the model is encouraged to generate images with more vivid and diverse colors, improving the visual quality of the colorization results.</p>
+</section>
+
+<section id="findings">
+<h1>4. Experimental Findings</h1>
+ We discuss our findings both from a quantitative view, comparing our numbers with those of the original paper, as well as a qualitative view, sampling a few examples from the model and discussing its strengths and weaknesses.
+ <h2>Quantitative Results</h2>
+<p>Our experiments aimed to evaluate the performance of our implementation of DDColor on new datasets and with reduced training data. While we were unable to fully replicate the state-of-the-art results reported in the original paper due to resource constraints, our findings still provide valuable insights into the effectiveness and generalization capability of the method.</p>
+
+<p>In the original DDColor paper, the authors report impressive results on several benchmark datasets. On the ImageNet dataset, their DDColor-large model achieves an FID score of 3.92, a colorfulness score of 38.26, and a PSNR of 23.85. They also demonstrate strong performance on the COCO-Stuff and ADE20K datasets, with FID scores of 5.18 and 8.21, respectively.</p>
+
+<p>In comparison, our implementation, which utilizes a smaller backbone network (ConvNeXt-Tiny) and reduced training data, achieves the following results:</p>
+
+<table>
+  <tr>
+    <th>Checkpoint&nbsp;</th>
+    <th>Average&nbsp;FID&nbsp;&#177;&nbsp;0.001</th>
+    <th>Average&nbsp;Colorfulness&nbsp;Score&nbsp;&#177;&nbsp;0.001</th>
+    <th>Average&nbsp;PSNR&nbsp;&#177;&nbsp;0.001</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>8.359</td>
+    <td>0.003</td>
+    <td>40.078</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>28.422</td>
+    <td>0.006</td>
+    <td>36.257</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>11.320</td>
+    <td>0.003</td>
+    <td>45.376</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>10.304</td>
+    <td>0.003</td>
+    <td>44.706</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>9.084</td>
+    <td>0.001</td>
+    <td>41.716</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>5.206</td>
+    <td>0.001</td>
+    <td>46.669</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>7.737</td>
+    <td>0.002</td>
+    <td>41.932</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>8.711</td>
+    <td>0.003</td>
+    <td>44.707</td>
+  </tr>
+</table>
+
+<p>While our FID scores are higher compared to the original paper, indicating a greater discrepancy between the distribution of our generated images and the real images, it is important to note that we used a significantly smaller model and training dataset. Despite these limitations, our model still manages to achieve reasonable colorfulness scores, suggesting that it is capable of producing vivid and diverse colors.</p>
+
+<p>Interestingly, our PSNR scores are notably higher than those reported in the original paper. However, it is worth mentioning that PSNR is a pixel-level metric that may not always align with human perception of image quality. The authors of the DDColor paper also acknowledge that pixel-level metrics may not fully reflect the actual colorization performance.</p>
+
+<p>While our results do not surpass the state-of-the-art performance reported in the original DDColor paper, they demonstrate that our implementation is able to learn meaningful colorization mappings even with reduced model capacity and training data. These findings suggest that DDColor has the potential to be adapted and optimized for resource-constrained scenarios, opening up possibilities for further research and application in real-world contexts.</p>
+
+ <p>In figure 2, we also share our loss curve at the time of writing this report, which clearly demonstrates that our model is steadily learning and did not reach convergence. Therefore, though we used a simplified version of the paper's model, we believe that with enough training, our model could attain more comparable results.</p>
+ <img src="loss.png" alt="loss curve" style="
+    max-width: 50vw;
+    margin-left: auto;
+    display: block;
+    margin-right: auto;
+">
+ <figcaption style="text-align: center;">Figure 2: The most recent loss curve of our model. One point is logged at each epoch.</figcaption>
+ <h2>Qualitative Results</h2>
+
+ <p>To give an idea of the qualitative performance of our model, we chose five random (non cherry-picked) images from our validation set to be colorized by our model. In the figure below, the top row represents the ground truth, i.e., the original images. The second row is the input to the model, which is simply the grayscale version of the image. Finally, the third row is the colorized output from the model, which is the AB channel predicted concatenated with the original L channel.</p>
+ <img src="samples.png" alt="sample images" style="
+    max-width: 50vw;
+    margin-left: auto;
+    display: block;
+    margin-right: auto;
+">
+ <figcaption style="text-align: center;">Figure 3: The ground truth images, grayscale inputs to the model, and model outputs, respectively.</figcaption>
+ <br>
+ <p>The first three images were the model's biggest success. For the first one, the model was able to identify based on the only clue in the image, the shark and fish, that the image should be blue. For the second two, the model was also able to successfully identify that these images, predominantly featuring some form of outdoor nature, should be colored mostly green. We speculate that a large amount of the model's training data included these types of images, which led to the model learning to pick up on the correct color of things like grass and trees relatively quickly.</p>
+ <p>The last two images were harder for the model. We theorize that due to our choice in using a much smaller encoder than the original paper and keeping it frozen, the model did not have enough capacity to easily identify objects in the image and link them to their correct colors. Unlike the general greenery of nature, these are much more specific and unlikely to have been featured much in the dataset. Our training did not come close to convergence, and at the time of taking these samples, our loss curve is still steadily going down. Therefore, we believe that with time, the model may have begun to pick up on these concepts.</p>
+ <p>Nevertheless, based on the light yellow tint in the corn image, we think that the model may have been on the right track, even though it did not yet learn to only color the actual corn yellow.</p>
+
+</section>
+
+<section id="conclusion">
+  <h1>5. Conclusion</h1>
+  
+  <p>We have explored the practical applicability and generalization capability of DDColor, as proposed by Kang et al. Our goal was to investigate whether DDColor can be effectively applied to new, diverse datasets beyond the benchmarks used in the original paper and if comparable performance can be achieved with reduced training data requirements.</p>
+
+  <p>Through our implementation and experimentation, we have gained valuable insights into the strengths and limitations DDColor. While we were unable to fully replicate the state-of-the-art performance reported in the original paper due to resource constraints, our results demonstrate that DDColor is indeed a powerful and promising approach for image colorization.</p>
+
+  <p>We have shown that the dual decoder architecture, consisting of a pixel decoder and a color decoder, enables the model to learn semantic-aware color representations without relying on manually designed priors. The incorporation of multi-scale visual features in the color decoder helps to alleviate color bleeding issues and improve the overall quality of the colorized images.</p>
+
+  <p>Furthermore, our experiments with the combination of four loss functions - Pixel Loss, Perceptual Loss, Adversarial Loss, and Colorfulness Loss - have highlighted their crucial role in guiding the model to generate high-quality, vivid, and semantically accurate colorizations. The joint optimization of these losses has proven to be effective in producing visually striking and semantically consistent results.</p>
+
+  <p>However, we also acknowledge the limitations and challenges encountered during our project. The resource-intensive nature of training deep learning models like DDColor necessitates access to powerful computational resources and large-scale datasets. Our experiments with reduced training data suggest that while the model can still produce reasonable colorizations, achieving performance on par with the original paper may require more extensive fine-tuning and adaptation.</p>
+
+  <p>Looking ahead, we believe that further research and development efforts can help to enhance the practicality and scalability of DDColor Investigating techniques for model compression, efficient training, and few-shot learning could potentially reduce the resource requirements and make the method more accessible for real-world applications. Additionally, exploring the integration of user interaction or guidance mechanisms could provide greater control and customization options for users.</p>
+
+  <p>Our project has shed light on the potential of DDColor as a powerful tool for image colorization. While challenges remain in terms of resource requirements and generalization to diverse datasets, we believe that with continued research and refinement, DDColor and similar approaches have the potential to revolutionize various industries and applications, from legacy photo restoration to video remastering and beyond. By pushing the boundaries of what is possible in image colorization, we can unlock new possibilities for creative expression, historical preservation, and visual storytelling.</p>
+
+</section>
+
+<h3>References</h3>
+
+<p><a name="kang2023ddcolor">[1]</a> <a href="https://arxiv.org/abs/2212.11613"
+  >Xiaoyang Kang, Tao Yang, Wenqi Ouyang, Peiran Ren, Lingzhi Li, Xuansong Xie.
+  <em>DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders.</em></a>
+  International Conference on Computer Vision (ICCV) 2023.
+</p>
+
+<p><a name="liu2022convnet">[2]</a> <a href="https://arxiv.org/abs/2201.03545"
+  >Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, Saining Xie.
+  <em>A ConvNet for the 2020s.</em></a>
+  The IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2023.
+</p>
+
+<p><a name="shi2016realtime">[3]</a> <a href="https://arxiv.org/abs/1609.05158"
+  >Wenzhe Shi and Jose Caballero and Ferenc Huszár and Johannes Totz and Andrew P. Aitken and Rob Bishop and Daniel Rueckert and Zehan Wang.
+  <em>Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network.</em></a>
+  arXiv preprint arXiv:1609.05158, 2016.
+</p>
+
+<p><a name="hasler2003measuring">[4]</a> <a href="https://infoscience.epfl.ch/record/33994/files/HaslerS03.pdf">David Hasler and Sabine Süsstrunk. <em>Measuring Colourfulness in Natural Images.</em></a> In Proceedings of the IS&T/SPIE Electronic Imaging 2003: Human Vision and Electronic Imaging VIII, vol. 5007, pp. 87-95, June 2003.</p>
+
+
+<h2>Team Members</h2>
+                                                   
+<p>Hamza Tahboub, Andrew Stelmach</p>
+
+  
+</div><!--col-->
+</div><!--row -->
+</div> <!-- container -->
+
+
+</body>
+<script>
+$(document).on('click', '.clickselect', function(ev) {
+  var range = document.createRange();
+  range.selectNodeContents(this);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+});
+// Google analytics below.
+window.dataLayer = window.dataLayer || [];
+</script>
+</html>

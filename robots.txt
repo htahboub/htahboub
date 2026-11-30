@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /sat/
+Allow: /ds4440/
 Disallow: /karim/
 Disallow: /CV.pdf
 
