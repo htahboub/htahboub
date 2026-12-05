@@ -136,11 +136,16 @@ h2 {
   }
 }
 
+.intro-photo .pfp {
+  position: relative;
+  width: 78%;
+  margin: 18px auto 0;
+}
 .intro-photo img {
   display: block;
-  width: 78%;
+  width: 100%;
   max-width: 100%;
-  margin: 18px auto 0;
+  margin: 0;
   object-fit: cover;
   border-radius: 50%;
   cursor: default;
@@ -149,6 +154,18 @@ h2 {
   user-select: none;
 }
 
+/* the flat-colour portrait fades in over the photo on hover; clicks still reach the photo */
+.intro-photo .pfp-hover {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.intro-photo .pfp:hover .pfp-hover {
+  opacity: 1;
+}
 .section-table td {
   padding: 4px 16px 16px;
   width: 100%;
@@ -401,7 +418,7 @@ body.distort-bg-page::before {
     margin: 0 auto;
   }
 
-  .intro-photo img {
+  .intro-photo .pfp {
     width: 100%;
     margin-top: 8px;
   }
