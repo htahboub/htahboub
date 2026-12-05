@@ -260,6 +260,14 @@
 
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", function (event) {
+    if (event.target && event.target.closest && event.target.closest(".research-orb")) {
+      // The pointer is on the orb: follow it without adding velocity, and let the hover fade out,
+      // so playing with the orb does not distort the background.
+      state.mx = state.prevMx = event.clientX / Math.max(1, window.innerWidth);
+      state.my = state.prevMy = event.clientY / Math.max(1, window.innerHeight);
+      state.hoverTarget = 0;
+      return;
+    }
     setPointer(event.clientX, event.clientY);
   }, { passive: true });
   window.addEventListener("pointerleave", function () {
