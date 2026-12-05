@@ -75,7 +75,7 @@ h2 {
 
 .name {
   padding-top: 30px;
-  margin: 0;
+  margin: 0 0 0 -1.8px; /* optical: the 34px H has ~1.8px more side bearing than the 14px text below it */
   font-family: "Lato", Verdana, Helvetica, sans-serif;
   font-size: 34px;
   font-weight: normal;
@@ -408,6 +408,9 @@ body.distort-bg-page::before {
   .name,
   .links {
     text-align: center;
+  }
+  .name {
+    margin-left: 0;
   }
 
   .section-table {
