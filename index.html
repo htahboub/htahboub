@@ -24,7 +24,7 @@
     <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preload" as="image" href="assets/img/upscaledk3-palette.png" fetchpriority="high">
-    <link rel="stylesheet" type="text/css" href="assets/css/stylesheet.css?v=static-44">
+    <link rel="stylesheet" type="text/css" href="assets/css/stylesheet.css?v=static-45">
 
     <script type="application/ld+json">
     {
@@ -127,71 +127,41 @@
                       generation.
                     </p>
                   </div>
-                  <div class="research-grid">
-                    <ol>
-                      <li>
-                        <strong>Human-centric video generation</strong> with Professor <a href="https://jianghz.me/">Huaizu Jiang</a>
-                        <ul>
-                          <li>January 2026 &ndash; Present</li>
-                          <li>Addressing the weakness of video generation models in generating socially coherent scenes.</li>
-                          <li>Building diffusion and flow models to address these gaps by explicitly modeling each agent in the video.</li>
-                          <li>By representing intent, belief, and knowledge in a latent space, we can allow the model to perform higher-order reasoning about goals and actions.</li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>Addressing social degradation in pre-trained vision-language models</strong> with Professors <a href="https://wyshi.github.io/">Weiyan Shi</a>, <a href="https://www.ganghua.org/">Gang Hua</a>, and <a href="https://jianghz.me/">Huaizu Jiang</a>
-                        <ul>
-                          <li>February 2025 &ndash; December 2025</li>
-                          <li><span class="paper-note">Published in TMLR.</span> <a href="https://arxiv.org/abs/2512.01148">[arxiv]</a> <a href="https://openreview.net/forum?id=ofYhEoKIEx">[openreview]</a></li>
-                          <li>Led a project to unify different visual social interaction understanding tasks under one model, leveraging the synergies between diverse tasks to achieve positive transfer and competitive performance overall.</li>
-                          <li>Revealed popular VLMs of the same scale suffer a degradation impairing their social understanding and leading to negative transfer, which I uncovered comes from reduced social decodability of the visual representations after VLM training.</li>
-                          <li>Working on extending the work to handle complex compositional social tasks.</li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>Egocentric Werewolf strategy classification and utterance prediction</strong> with <a href="https://scholar.google.com/citations?user=n383kOYAAAAJ">Harrison Kim</a> and Professors <a href="https://wyshi.github.io/">Weiyan Shi</a> and <a href="https://jianghz.me/">Huaizu Jiang</a>
-                        <ul>
-                          <li>January 2024 &ndash; January 2025</li>
-                          <li>Led a project to understand subtle social cues from an egocentric perspective.</li>
-                          <li>Significantly improved performance in strategy prediction over prior methods.</li>
-                          <li>Worked on producing a strategic game-playing agent, which eventually motivated a pivot to more general social interaction understanding.</li>
-                        </ul>
-                      </li>
-                    </ol>
-                    <ol start="4">
-                      <li>
-                        <strong>Modeling nuclei segmentation</strong> with <a href="https://www.linkedin.com/in/evanliu518/">Evan Liu</a> and <a href="https://scholar.google.com/citations?user=n383kOYAAAAJ">Harrison Kim</a> @ <a href="https://www.gene.com/">Genentech gRED</a>
-                        <ul>
-                          <li>October 2023 &ndash; December 2023</li>
-                          <li>Contributed to novel approaches and implemented state-of-the-art methods for nuclei semantic segmentation as part of the Genentech Computer Vision R&amp;D team.</li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>Medical QA fine-tuning</strong> with Dr. <a href="https://scholar.google.com/citations?user=tIub9CgAAAAJ&amp;hl=en">Michael Wu</a>, <a href="https://scholar.google.com/citations?user=FWcdgEwAAAAJ&amp;hl=en">Chloe Kim</a>, and <a href="https://scholar.google.com/citations?user=7JbGx6UAAAAJ&amp;hl=en">Ayush Zenith</a> @ <a href="https://www.gene.com/">Genentech gRED</a>
-                        <ul>
-                          <li>July 2023 &ndash; December 2023</li>
-                          <li>Trained ensembles of language models and NER/RE models on large-scale in-house medical datasets.</li>
-                          <li>Designed and conducted extensive experiments to evaluate the performance of different models and techniques.</li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>Long-form audio-visual understanding</strong> with <a href="https://jianghz.me/">Huaizu Jiang</a>
-                        <ul>
-                          <li>September 2023 &ndash; December 2023</li>
-                          <li>Conducted extensive literature review to scope future research directions.</li>
-                          <li><a href="https://github.com/htahboub/pytorch-lfav">Re-implemented from scratch</a> papers like "<a href="https://arxiv.org/abs/2306.09431">Towards Long Form Audio-visual Video Understanding</a>" in PyTorch.</li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>Visual common sense understanding</strong> with <a href="https://alceballosa.github.io/">Alberto Mario Ceballos Arroyo</a> and Professors <a href="https://www.byronwallace.com/">Byron Wallace</a> and <a href="https://jianghz.me/">Huaizu Jiang</a>
-                        <ul>
-                          <li>August 2022 &ndash; August 2023</li>
-                          <li>Focused first on visual question answering commonsense datasets and explored various approaches to solving the tasks.</li>
-                          <li>Pivoted to early concepts in reasoning like chain-of-thought prompting, discovering that prompting with intermediate reasoning harmed the performance of smaller language models, contrary to popular belief at the time. We documented our findings in a <a href="assets/pdf/2023_preprint.pdf">preprint</a>.</li>
-                        </ul>
-                      </li>
-                    </ol>
-                  </div>
+                  <h3 class="subhead">Papers</h3>
+                  <ul class="pub-list">
+                    <li class="pub">
+                      <a class="pub-thumb" href="https://arxiv.org/abs/2611.37376"><img src="assets/img/papers/intervideo-teaser.webp" alt="Social plan of two people embracing above the generated video frame that follows it" width="400" height="242" loading="lazy"></a>
+                      <div class="pub-body">
+                        <a class="pub-title" href="https://arxiv.org/abs/2611.37376">Social Interaction Video Generation Needs a Social Plan</a>
+                        <p class="pub-authors"><span class="me">Hamza Tahboub</span>, Hanhui Wang, <a href="https://jianghz.me/">Huaizu Jiang</a></p>
+                        <p class="pub-venue">arXiv preprint, under review, 2026</p>
+                        <p class="pub-blurb">Generating multi-person video by first planning each person&rsquo;s motion, gaze, and emotion.</p>
+                        <p class="pub-links"><a href="https://arxiv.org/abs/2611.37376">arXiv</a></p>
+                      </div>
+                    </li>
+                    <li class="pub">
+                      <a class="pub-thumb" href="https://arxiv.org/abs/2512.01148"><img src="assets/img/papers/socialfusion-square.webp" alt="Two people in a park with detected faces, an input to SocialFusion" width="400" height="281" loading="lazy"></a>
+                      <div class="pub-body">
+                        <a class="pub-title" href="https://arxiv.org/abs/2512.01148">SocialFusion: Addressing Social Degradation in Pre-trained Vision-Language Models</a>
+                        <p class="pub-authors"><span class="me">Hamza Tahboub</span>, <a href="https://wyshi.github.io/">Weiyan Shi</a>, <a href="https://www.ganghua.org/">Gang Hua</a>, <a href="https://jianghz.me/">Huaizu Jiang</a></p>
+                        <p class="pub-venue">Transactions on Machine Learning Research (TMLR), 2026</p>
+                        <p class="pub-blurb">A single VLM for five social perception tasks, with positive transfer across all of them.</p>
+                        <p class="pub-links"><a href="https://arxiv.org/abs/2512.01148">arXiv</a> &nbsp;/&nbsp; <a href="https://openreview.net/forum?id=ofYhEoKIEx">OpenReview</a> &nbsp;/&nbsp; <a href="https://github.com/neu-3dvi/SocialFusion">Code</a></p>
+                      </div>
+                    </li>
+                  </ul>
+                  <h3 class="subhead">Industry</h3>
+                  <ul class="pub-list">
+                    <li class="pub">
+                      <a class="pub-thumb pub-logo" href="https://www.gene.com/"><img src="assets/img/genentech.webp" alt="Genentech, a member of the Roche Group" width="168" height="44"></a>
+                      <div class="pub-body">
+                        <a class="pub-title" href="https://www.gene.com/">Computer Vision and NLP Research Co-op</a>
+                        <p class="pub-authors">with Dr. <a href="https://scholar.google.com/citations?user=tIub9CgAAAAJ&amp;hl=en">Michael Wu</a>, <a href="https://www.linkedin.com/in/evanliu518/">Evan Liu</a>, <a href="https://scholar.google.com/citations?user=FWcdgEwAAAAJ&amp;hl=en">Chloe Kim</a>, <a href="https://scholar.google.com/citations?user=n383kOYAAAAJ">Harrison Kim</a>, and <a href="https://scholar.google.com/citations?user=7JbGx6UAAAAJ&amp;hl=en">Ayush Zenith</a></p>
+                        <p class="pub-venue">Genentech Research &amp; Early Development (gRED), July &ndash; December 2023</p>
+                        <p class="pub-blurb">Fine-tuned ensembles of language models for medical question answering and retrieval.<br>Implemented and extended state-of-the-art methods for nuclei semantic segmentation.</p>
+                      </div>
+                    </li>
+                  </ul>
                 </td>
               </tr>
             </tbody></table>
@@ -209,9 +179,9 @@
     <img class="egg hidden unselectable egg-howard" id="howard" draggable="false" data-src="assets/img/howard.webp" alt="">
     <img class="egg hidden unselectable egg-gaster" id="gaster" draggable="false" data-src="assets/img/gaster.webp" alt="">
 
-    <script src="assets/js/distort_background.js?v=static-44"></script>
-    <script src="assets/js/research_orb.js?v=static-44"></script>
-    <script src="assets/js/site.js?v=static-44"></script>
+    <script src="assets/js/distort_background.js?v=static-45"></script>
+    <script src="assets/js/research_orb.js?v=static-45"></script>
+    <script src="assets/js/site.js?v=static-45"></script>
     <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=0e1633&amp;w=700&amp;t=t&amp;d=Zafdp7ft2cDE4aSunDpTfezHWG9zBmB8OkmxY7M4hIo&amp;co=0b4975&amp;cmo=2f840f&amp;cmn=cc3a3a&amp;ct=cdd4d9"></script>
   </body>
 </html>

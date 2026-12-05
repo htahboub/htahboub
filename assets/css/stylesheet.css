@@ -156,44 +156,91 @@ h2 {
   margin-bottom: 0;
 }
 
-.research-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
+.subhead {
+  margin: 26px 0 2px;
+  font-family: "Lato", Verdana, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: normal;
 }
 
-.research-grid ol {
+.pub-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style-type: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
-.research-grid > ol > li {
-  border: 1px solid rgba(51, 65, 85, 0.55);
-  border-radius: 6px;
-  padding: 12px 14px;
+.pub {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid rgba(51, 65, 85, 0.16);
 }
 
-.research-grid > ol > li:not(:last-child) {
-  margin-bottom: 12px;
+.pub:first-child {
+  border-top: 0;
+  padding-top: 8px;
 }
 
-.research-grid ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
+.pub-thumb {
+  display: block;
+  width: 168px;
+  margin-top: 3px;
+  transition: transform 0.18s ease;
 }
 
-.research-grid ul li:first-child {
-  color: #555;
-  font-style: italic;
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.paper-note {
-  color: #c00;
+.pub-logo {
+  margin-top: 2px;
+}
+
+.pub:hover .pub-thumb {
+  transform: translateY(-1px);
+}
+
+.pub-body {
+  min-width: 0;
+}
+
+.pub-body p {
+  margin: 0;
+}
+
+.pub-title {
+  display: block;
   font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.pub-authors {
+  margin-top: 3px !important;
+  color: #334155;
+}
+
+.me {
+  font-weight: 700;
+  color: #000;
+}
+
+.pub-venue {
+  font-style: italic;
+  color: #475569;
+}
+
+.pub-blurb {
+  margin-top: 6px !important;
+  color: #334155;
+}
+
+.pub-links {
+  margin-top: 5px !important;
 }
 
 .research-orb {
@@ -355,21 +402,20 @@ body.distort-bg-page::before {
     margin-top: 0;
   }
 
-  .research-grid {
+  .pub {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 10px;
   }
 
-  .research-grid ol + ol {
+  .pub-thumb {
+    width: 100%;
+    max-width: 320px;
     margin-top: 0;
   }
 
-  .research-grid ol {
-    justify-content: flex-start;
-  }
-
-  .research-grid > ol > li {
-    margin-bottom: 12px;
+  .pub-logo {
+    width: 168px;
+    margin-top: 2px;
   }
 
   .research-orb canvas {
